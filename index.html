@@ -1,548 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComparePrice - Compare Products</title>
 
-  <title>PriceCompare - Compare Prices</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
 
-    body {
-      background: #f5f7fb;
-      color: #172033;
-    }
+header {
+    background: #111827;
+    color: white;
+    padding: 18px 20px;
+    text-align: center;
+}
 
-    header {
-      background: #111827;
-      color: white;
-      padding: 18px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
 
-    .logo {
-      font-size: 23px;
-      font-weight: bold;
-    }
+.logo span {
+    color: #22c55e;
+}
 
-    .logo span {
-      color: #22c55e;
-    }
+.tagline {
+    margin-top: 5px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
 
-    .hero {
-      text-align: center;
-      padding: 45px 20px 30px;
-      background: white;
-    }
+.search-section {
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
 
-    .hero h1 {
-      font-size: 34px;
-      margin-bottom: 10px;
-    }
+.search-box {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    gap: 8px;
+}
 
-    .hero p {
-      color: #64748b;
-      margin-bottom: 25px;
-    }
+.search-box input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
 
+.search-box button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #16a34a;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.results-title {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.product-image {
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 80px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.store {
+    font-weight: bold;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.lowest {
+    color: #16a34a;
+}
+
+.best-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.buy-button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.buy-button:hover {
+    background: #1d4ed8;
+}
+
+.no-results {
+    text-align: center;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    color: #64748b;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    background: #111827;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
     .search-box {
-      max-width: 700px;
-      margin: auto;
-      display: flex;
-      background: white;
-      border: 2px solid #dbe2ea;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.07);
-    }
-
-    .search-box input {
-      flex: 1;
-      padding: 16px;
-      border: none;
-      outline: none;
-      font-size: 16px;
+        flex-direction: column;
     }
 
     .search-box button {
-      border: none;
-      background: #22c55e;
-      color: white;
-      padding: 0 25px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
+        width: 100%;
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 30px auto;
-      padding: 0 18px;
+    .logo {
+        font-size: 24px;
     }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .topbar h2 {
-      font-size: 22px;
-    }
-
-    select {
-      padding: 10px 14px;
-      border: 1px solid #d5dce5;
-      border-radius: 8px;
-      background: white;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
-    }
-
-    .product {
-      background: white;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
-      transition: 0.2s;
-    }
-
-    .product:hover {
-      transform: translateY(-3px);
-    }
-
-    .product-image {
-      height: 190px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f8fafc;
-      font-size: 75px;
-    }
-
-    .product-info {
-      padding: 18px;
-    }
-
-    .product-name {
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .category {
-      font-size: 13px;
-      color: #64748b;
-      margin-bottom: 15px;
-    }
-
-    .lowest {
-      background: #dcfce7;
-      color: #166534;
-      padding: 7px 10px;
-      display: inline-block;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    .price {
-      font-size: 24px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-
-    .stores {
-      border-top: 1px solid #edf0f3;
-      padding-top: 12px;
-    }
-
-    .store {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #f0f2f5;
-    }
-
-    .store:last-child {
-      border-bottom: none;
-    }
-
-    .store-name {
-      font-weight: bold;
-    }
-
-    .store-price {
-      font-weight: bold;
-    }
-
-    .buy {
-      text-decoration: none;
-      background: #111827;
-      color: white;
-      padding: 7px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-    }
-
-    .buy:hover {
-      background: #22c55e;
-    }
-
-    .no-results {
-      text-align: center;
-      background: white;
-      padding: 40px 20px;
-      border-radius: 15px;
-      color: #64748b;
-    }
-
-    .disclaimer {
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
-      font-size: 13px;
-    }
-
-    footer {
-      background: #111827;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 25px;
-      margin-top: 40px;
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 27px;
-      }
-
-      .search-box {
-        flex-direction: row;
-      }
-
-      .search-box button {
-        padding: 0 17px;
-      }
-
-      .products {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">Price<span>Compare</span></div>
-  <div>🛒 Smart Shopping</div>
+    <div class="logo">Compare<span>Price</span></div>
+    <div class="tagline">Find the best price before you buy</div>
 </header>
 
-<section class="hero">
-  <h1>Compare Prices. Save Money.</h1>
-  <p>Search once and compare products from multiple stores.</p>
-
-  <div class="search-box">
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="Search headphones, phone, laptop..."
-      onkeyup="searchProducts()"
-    >
-
-    <button onclick="searchProducts()">Search</button>
-  </div>
+<section class="search-section">
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for a product..."
+            onkeypress="handleEnter(event)"
+        >
+        <button onclick="searchProducts()">🔎 Search</button>
+    </div>
 </section>
 
-<div class="container">
+<main class="container">
 
-  <div class="topbar">
-    <h2 id="resultTitle">Popular Products</h2>
+    <h2 class="results-title">Popular Products</h2>
 
-    <select id="sortSelect" onchange="sortProducts()">
-      <option value="default">Sort: Recommended</option>
-      <option value="low">Price: Low to High</option>
-      <option value="high">Price: High to Low</option>
-    </select>
-  </div>
+    <div id="products" class="products"></div>
 
-  <div class="products" id="products"></div>
-
-</div>
-
-<div class="disclaimer">
-  Demo version: prices shown here are sample data and are not live marketplace prices.
-</div>
+</main>
 
 <footer>
-  <p>© 2026 PriceCompare</p>
-  <p>Compare smarter. Buy better.</p>
+    © 2026 ComparePrice • Compare before you buy
 </footer>
 
 <script>
 
-const productsData = [
+const products = [
 
-  {
-    name: "boAt Rockerz 450",
-    category: "Headphones",
-    icon: "🎧",
-    stores: [
-      { name: "Amazon", price: 1299 },
-      { name: "Flipkart", price: 1249 },
-      { name: "Croma", price: 1399 }
-    ]
-  },
+    {
+        name: "Samsung Galaxy Smartphone",
+        icon: "📱",
+        category: "phone",
+        prices: [
+            {
+                store: "Amazon",
+                price: 14999,
+                link: "https://www.amazon.in/"
+            },
+            {
+                store: "Flipkart",
+                price: 14499,
+                link: "https://www.flipkart.com/"
+            },
+            {
+                store: "Meesho",
+                price: 15199,
+                link: "https://www.meesho.com/"
+            }
+        ]
+    },
 
-  {
-    name: "Samsung Galaxy M35",
-    category: "Smartphone",
-    icon: "📱",
-    stores: [
-      { name: "Amazon", price: 16999 },
-      { name: "Flipkart", price: 16499 },
-      { name: "Croma", price: 17299 }
-    ]
-  },
+    {
+        name: "Boat Wireless Earbuds",
+        icon: "🎧",
+        category: "earbuds",
+        prices: [
+            {
+                store: "Amazon",
+                price: 1299,
+                link: "https://www.amazon.in/"
+            },
+            {
+                store: "Flipkart",
+                price: 1199,
+                link: "https://www.flipkart.com/"
+            },
+            {
+                store: "Meesho",
+                price: 1349,
+                link: "https://www.meesho.com/"
+            }
+        ]
+    },
 
-  {
-    name: "HP Laptop 15",
-    category: "Laptop",
-    icon: "💻",
-    stores: [
-      { name: "Amazon", price: 49999 },
-      { name: "Flipkart", price: 48599 },
-      { name: "Croma", price: 50999 }
-    ]
-  },
+    {
+        name: "HP Laptop",
+        icon: "💻",
+        category: "laptop",
+        prices: [
+            {
+                store: "Amazon",
+                price: 52999,
+                link: "https://www.amazon.in/"
+            },
+            {
+                store: "Flipkart",
+                price: 51499,
+                link: "https://www.flipkart.com/"
+            },
+            {
+                store: "Meesho",
+                price: 53999,
+                link: "https://www.meesho.com/"
+            }
+        ]
+    },
 
-  {
-    name: "Noise ColorFit Smartwatch",
-    category: "Smartwatch",
-    icon: "⌚",
-    stores: [
-      { name: "Amazon", price: 2499 },
-      { name: "Flipkart", price: 2299 },
-      { name: "Croma", price: 2599 }
-    ]
-  },
+    {
+        name: "Sony Bluetooth Headphones",
+        icon: "🎧",
+        category: "headphones",
+        prices: [
+            {
+                store: "Amazon",
+                price: 7999,
+                link: "https://www.amazon.in/"
+            },
+            {
+                store: "Flipkart",
+                price: 7499,
+                link: "https://www.flipkart.com/"
+            },
+            {
+                store: "Meesho",
+                price: 8299,
+                link: "https://www.meesho.com/"
+            }
+        ]
+    },
 
-  {
-    name: "Sony Bluetooth Speaker",
-    category: "Speaker",
-    icon: "🔊",
-    stores: [
-      { name: "Amazon", price: 3999 },
-      { name: "Flipkart", price: 3899 },
-      { name: "Croma", price: 4199 }
-    ]
-  },
+    {
+        name: "Smart LED TV",
+        icon: "📺",
+        category: "tv",
+        prices: [
+            {
+                store: "Amazon",
+                price: 28999,
+                link: "https://www.amazon.in/"
+            },
+            {
+                store: "Flipkart",
+                price: 27499,
+                link: "https://www.flipkart.com/"
+            },
+            {
+                store: "Meesho",
+                price: 29999,
+                link: "https://www.meesho.com/"
+            }
+        ]
+    },
 
-  {
-    name: "Logitech Wireless Mouse",
-    category: "Computer Accessories",
-    icon: "🖱️",
-    stores: [
-      { name: "Amazon", price: 799 },
-      { name: "Flipkart", price: 749 },
-      { name: "Croma", price: 849 }
-    ]
-  }
+    {
+        name: "Smart Watch",
+        icon: "⌚",
+        category: "watch",
+        prices: [
+            {
+                store: "Amazon",
+                price: 2499,
+                link: "https://www.amazon.in/"
+            },
+            {
+                store: "Flipkart",
+                price: 2199,
+                link: "https://www.flipkart.com/"
+            },
+            {
+                store: "Meesho",
+                price: 2299,
+                link: "https://www.meesho.com/"
+            }
+        ]
+    }
 
 ];
 
-let currentProducts = [...productsData];
-
 function formatPrice(price) {
-  return "₹" + price.toLocaleString("en-IN");
+    return "₹" + price.toLocaleString("en-IN");
 }
 
-function displayProducts(products) {
+function displayProducts(list) {
 
-  const container = document.getElementById("products");
+    const container = document.getElementById("products");
 
-  if (products.length === 0) {
+    container.innerHTML = "";
 
-    container.innerHTML = `
-      <div class="no-results">
-        <h3>No products found 🔍</h3>
-        <p>Try another product name.</p>
-      </div>
-    `;
-
-    return;
-  }
-
-  container.innerHTML = "";
-
-  products.forEach(product => {
-
-    const sortedStores = [...product.stores]
-      .sort((a, b) => a.price - b.price);
-
-    const lowestPrice = sortedStores[0].price;
-
-    let storeHTML = "";
-
-    sortedStores.forEach(store => {
-
-      storeHTML += `
-        <div class="store">
-
-          <div>
-            <div class="store-name">${store.name}</div>
-            <div class="store-price">
-              ${formatPrice(store.price)}
+    if (list.length === 0) {
+        container.innerHTML = `
+            <div class="no-results">
+                <h3>😕 No products found</h3>
+                <p>Try searching for another product.</p>
             </div>
-          </div>
+        `;
+        return;
+    }
 
-          <a
-            class="buy"
-            href="#"
-            onclick="alert('Real store link will be connected in Version 2.'); return false;"
-          >
-            Buy
-          </a>
+    list.forEach(product => {
 
-        </div>
-      `;
+        const lowestPrice = Math.min(
+            ...product.prices.map(item => item.price)
+        );
+
+        const card = document.createElement("div");
+
+        card.className = "product-card";
+
+        let pricesHTML = "";
+
+        product.prices.forEach(item => {
+
+            const isLowest = item.price === lowestPrice;
+
+            pricesHTML += `
+                <div class="price-row">
+                    <span class="store">
+                        ${item.store}
+                        ${isLowest
+                            ? '<span class="best-badge">BEST PRICE</span>'
+                            : ''
+                        }
+                    </span>
+
+                    <span class="price ${isLowest ? 'lowest' : ''}">
+                        ${formatPrice(item.price)}
+                    </span>
+                </div>
+            `;
+
+        });
+
+        const bestStore = product.prices.find(
+            item => item.price === lowestPrice
+        );
+
+        card.innerHTML = `
+            <div class="product-image">
+                ${product.icon}
+            </div>
+
+            <div class="product-name">
+                ${product.name}
+            </div>
+
+            ${pricesHTML}
+
+            <a
+                class="buy-button"
+                href="${bestStore.link}"
+                target="_blank"
+            >
+                🛒 Buy at ${bestStore.store}
+            </a>
+        `;
+
+        container.appendChild(card);
 
     });
-
-    container.innerHTML += `
-
-      <div class="product">
-
-        <div class="product-image">
-          ${product.icon}
-        </div>
-
-        <div class="product-info">
-
-          <div class="product-name">
-            ${product.name}
-          </div>
-
-          <div class="category">
-            ${product.category}
-          </div>
-
-          <div class="lowest">
-            🏆 Lowest Price
-          </div>
-
-          <div class="price">
-            ${formatPrice(lowestPrice)}
-          </div>
-
-          <div class="stores">
-            ${storeHTML}
-          </div>
-
-        </div>
-
-      </div>
-
-    `;
-
-  });
-
 }
 
 function searchProducts() {
 
-  const query =
-    document.getElementById("searchInput")
-    .value
-    .toLowerCase()
-    .trim();
+    const search =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
 
-  currentProducts = productsData.filter(product =>
+    if (search === "") {
+        displayProducts(products);
+        return;
+    }
 
-    product.name.toLowerCase().includes(query) ||
+    const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(search) ||
+        product.category.toLowerCase().includes(search)
+    );
 
-    product.category.toLowerCase().includes(query)
+    displayProducts(filtered);
+}
 
-  );
+function handleEnter(event) {
 
-  document.getElementById("resultTitle").innerText =
-    query ? `Search results for "${query}"` : "Popular Products";
-
-  displayProducts(currentProducts);
+    if (event.key === "Enter") {
+        searchProducts();
+    }
 
 }
 
-function sortProducts() {
-
-  const value =
-    document.getElementById("sortSelect").value;
-
-  if (value === "low") {
-
-    currentProducts.sort((a, b) => {
-
-      const aPrice =
-        Math.min(...a.stores.map(store => store.price));
-
-      const bPrice =
-        Math.min(...b.stores.map(store => store.price));
-
-      return aPrice - bPrice;
-
-    });
-
-  }
-
-  else if (value === "high") {
-
-    currentProducts.sort((a, b) => {
-
-      const aPrice =
-        Math.min(...a.stores.map(store => store.price));
-
-      const bPrice =
-        Math.min(...b.stores.map(store => store.price));
-
-      return bPrice - aPrice;
-
-    });
-
-  }
-
-  else {
-
-    currentProducts = [...currentProducts];
-
-  }
-
-  displayProducts(currentProducts);
-
-}
-
-displayProducts(currentProducts);
+displayProducts(products);
 
 </script>
 
 </body>
-  </html>
+</html>
